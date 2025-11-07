@@ -1,0 +1,6 @@
+mail:
+  username: SEU_USERNAME_DO_MAILTRAP
+  password: SUA_SENHA_DO_MAILTRAP
+
+jwt:
+  secret: d0874ef1701ddec437040da0479d8ba96c8b9db4509bb3b2989222d0de67fbf0

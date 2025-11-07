@@ -1,0 +1,7 @@
+{
+  "name": "aOrdemDosQuatro",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

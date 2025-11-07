@@ -1,0 +1,46 @@
+# ===================================================================
+# CONFIGURAÇÃO GERAL DA APLICAÇÃO
+# ===================================================================
+spring:
+  application:
+    name: A Ordem dos 4
+  profiles:
+    active: local # Ativa o perfil 'local' por padrão
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/a_ordem_dos_4_db
+  # Log detalhado de segurança e requisições para diagnosticar 403
+  main:
+    allow-bean-definition-overriding: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+
+# ===================================================================
+# CONFIGURAÇÃO DE E-MAIL (PARA O OTP)
+# ===================================================================
+mail:
+  host: smtp.mailtrap.io
+  port: 2525
+  username: ${MAIL_USERNAME}
+  password: ${MAIL_PASSWORD}
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+  from: nao-responda@aordemdos4.com
+
+# ===================================================================
+# SEGURANÇA (JWT - JSON Web Token)
+# ===================================================================
+jwt:
+  secret: ${JWT_SECRET} # LERÁ DO application-local.yml
+  expiration:
+    student: 86400000 # 24 horas em milissegundos
